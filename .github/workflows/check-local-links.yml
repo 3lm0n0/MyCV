@@ -1,0 +1,32 @@
+name: Check local links
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-local-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify local HTML references
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r -d '' html_file; do
+            base_dir=$(dirname "$html_file")
+            while IFS= read -r reference; do
+              case "$reference" in
+                http://*|https://*|mailto:*|tel:*|skype:*|\#*|data:*|javascript:*) continue ;;
+              esac
+              reference=${reference%%\#*}
+              reference=${reference%%\?*}
+              [ -z "$reference" ] && continue
+              if [ ! -e "$base_dir/$reference" ]; then
+                echo "Missing local reference in $html_file: $reference"
+                status=1
+              fi
+            done < <(grep -Eo '(href|src)="[^"]+"' "$html_file" | sed -E 's/^[^="]+="//; s/"$//')
+          done < <(find . -name '*.html' -print0)
+          exit "$status"
