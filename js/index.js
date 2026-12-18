@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   checkbox.addEventListener('change', function () {
     if (checkbox.checked) {
-      window.location.href = "./theme-1/index.html";
+      window.location.href = "../theme-1/es/index.html";
     }
   });
 
