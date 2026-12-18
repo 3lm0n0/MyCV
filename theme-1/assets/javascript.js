@@ -1,9 +1,13 @@
+// Theme toggle: switching to the other theme opens the classic theme (classic/index.html).
+// The URL is resolved from this script's location so it works from theme-1/ and theme-1/es/.
+var CLASSIC_THEME_URL = new URL('../../classic/index.html', document.currentScript.src).href;
+
 document.addEventListener('DOMContentLoaded', function () {
   var checkbox = document.querySelector('input[type="checkbox"]');
 
   checkbox.addEventListener('change', function () {
     if (checkbox.checked) {
-      window.location.href = "../index.html";
+      window.location.href = CLASSIC_THEME_URL;
     }
   });
 

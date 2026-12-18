@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3lm0n0.github.io/MyCV/sitemap.xml

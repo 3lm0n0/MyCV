@@ -21,7 +21,7 @@ python3 -m http.server 4173
 
 Then open one of these URLs:
 
-- `http://localhost:4173/index.html` — original landing page
+- `http://localhost:4173/` — redirects to the English portfolio
 - `http://localhost:4173/theme-1/index.html` — English portfolio
 - `http://localhost:4173/theme-1/es/index.html` — portfolio en español
 
@@ -29,7 +29,7 @@ Then open one of these URLs:
 
 ```text
 assets/                       Exported CV PDFs
-index.html                    Original site entry point
+index.html                    Redirect to the English portfolio (site home)
 theme-1/index.html            English portfolio
 theme-1/es/index.html         Spanish portfolio
 theme-1/assets/               Shared theme styles, scripts, images, and icons
